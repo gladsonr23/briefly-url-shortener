@@ -1,6 +1,6 @@
 :root {
   --background: #0B0B0D;
-  --surface: rgba(255, 255, 255, 0.03);
+  --surface: rgba(11, 11, 13, 0.86);
   --surface-hover: rgba(255, 255, 255, 0.055);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.13);
@@ -36,7 +36,13 @@ svg { display: block; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.site-header { width: min(100% - 64px, 1120px); height: 72px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.055); }
+.holo-mosaic-root { position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .22; }
+.glyph-field { position: fixed; z-index: 0; inset: 0; width: 100vw; height: 100vh; pointer-events: none; opacity: .62; }
+.site-header, .home-main, .dashboard-main, .site-footer, .not-found { position: relative; z-index: 1; }
+
+.site-header { position: relative; isolation: isolate; width: min(100% - 64px, 1120px); height: 72px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.055); }
+.header-glow-root { position: absolute; z-index: 0; inset: 0 -12px -12px; pointer-events: none; }
+.header-specular { position: absolute !important; inset: 0; display: block !important; width: 100%; height: 100%; padding: 0 !important; border-radius: 16px !important; background: transparent !important; box-shadow: none !important; pointer-events: none !important; cursor: default !important; color: transparent !important; }
 .wordmark { position: relative; z-index: 1; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--text-primary); font: 500 15px/1 var(--font-mono); letter-spacing: -.6px; }
 .wordmark-icon { width: 28px; height: 28px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .header-nav { display: flex; align-items: center; gap: 24px; }
@@ -95,8 +101,11 @@ svg { display: block; }
 .section-heading>a { color: var(--text-secondary); font-size: 11px; transition: color 150ms var(--ease-out); }
 .section-heading>a:hover { color: var(--accent); }
 .section-heading>a span { margin-left: 3px; }
-.recent-list { border-top: 1px solid var(--border); }
-.recent-item { min-height: 53px; display: grid; grid-template-columns: minmax(140px, 1fr) minmax(100px, 1.5fr) auto; align-items: center; gap: 20px; border-bottom: 1px solid rgba(255,255,255,.055); }
+.recent-list-frame { position: relative; isolation: isolate; margin: 0 -8px; padding: 8px; }
+.recent-list { position: relative; z-index: 1; border-top: 1px solid var(--border); }
+.recent-glow-root { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.recent-specular { position: absolute !important; inset: 0; display: block !important; width: 100%; height: 100%; padding: 0 !important; border-radius: 16px !important; background: transparent !important; box-shadow: none !important; pointer-events: none !important; cursor: default !important; color: transparent !important; }
+.recent-item { position: relative; min-height: 65px; display: grid; grid-template-columns: minmax(140px, 1fr) minmax(100px, 1.5fr) auto; align-items: center; gap: 20px; padding: 0 8px; border-bottom: 1px solid rgba(255,255,255,.055); }
 .recent-code { overflow: hidden; color: var(--text-primary); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; transition: color 150ms var(--ease-out); }
 .recent-code:hover { color: var(--accent); }
 .recent-destination { overflow: hidden; color: var(--text-secondary); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
