@@ -41,8 +41,8 @@ svg { display: block; }
 .site-header, .home-main, .dashboard-main, .site-footer, .not-found { position: relative; z-index: 1; }
 
 .site-header { position: relative; isolation: isolate; width: min(100% - 64px, 1120px); height: 72px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.055); }
-.header-glow-root { position: absolute; z-index: 0; inset: 0 -12px -12px; pointer-events: none; }
-.header-specular { position: absolute !important; inset: 0; display: block !important; width: 100%; height: 100%; padding: 0 !important; border-radius: 16px !important; background: transparent !important; box-shadow: none !important; pointer-events: none !important; cursor: default !important; color: transparent !important; }
+.header-glow-root { position: absolute; z-index: 0; inset: 0 -8px -4px; pointer-events: none; }
+.header-specular { position: absolute !important; inset: 0; display: block !important; width: 100%; height: 100%; padding: 0 !important; border-radius: 14px !important; background: transparent !important; box-shadow: none !important; pointer-events: none !important; cursor: default !important; color: transparent !important; }
 .wordmark { position: relative; z-index: 1; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--text-primary); font: 500 15px/1 var(--font-mono); letter-spacing: -.6px; }
 .wordmark-icon { width: 28px; height: 28px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .header-nav { display: flex; align-items: center; gap: 24px; }
