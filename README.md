@@ -1,5 +1,7 @@
 # Briefly — URL shortener with click analytics
 
+![Briefly analytics dashboard](dashboard.png)
+
 Shorten URLs and see how they perform with click, referrer, and device analytics.
 
 **Stack:** Node.js, Express, SQLite (`better-sqlite3`) locally, PostgreSQL in production, and plain HTML/CSS/JavaScript.
