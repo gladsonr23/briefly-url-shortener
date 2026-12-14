@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node scripts/build.js",
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22"
@@ -16,6 +17,7 @@
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
     "express": "^4.21.2",
+    "helmet": "^9.0.0",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

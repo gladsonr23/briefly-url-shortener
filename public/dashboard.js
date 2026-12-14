@@ -50,9 +50,9 @@ function renderLinks() {
 async function loadLinks() {
   dashboardMessage.textContent = '';
   try {
-    const response = await fetch('/api/links');
+    const response = await window.BrieflyOwner.fetch('/api/links');
     if (!response.ok) throw new Error('Links could not be loaded. Please refresh and try again.');
-    links = window.BrieflyLinks.merge(await response.json());
+    links = await response.json();
     const totalClicks = links.reduce((sum, link) => sum + Number(link.clicks || 0), 0);
     document.querySelector('#total-links').textContent = links.length.toLocaleString();
     document.querySelector('#total-clicks').textContent = totalClicks.toLocaleString();
@@ -60,7 +60,7 @@ async function loadLinks() {
     renderLinks();
     const stats = await Promise.all(links.map(async link => {
       try {
-        const statsResponse = await fetch(`/api/links/${encodeURIComponent(link.code)}/stats`);
+        const statsResponse = await window.BrieflyOwner.fetch(`/api/links/${encodeURIComponent(link.code)}/stats`);
         return statsResponse.ok ? await statsResponse.json() : null;
       } catch { return null; }
     }));
@@ -146,7 +146,7 @@ function openPanel(link, trigger) {
   document.querySelector('#chart').innerHTML = '';
   document.querySelector('#referrers').innerHTML = '<li class="no-referrers">Loading…</li>';
   document.querySelector('#close-detail').focus();
-  fetch(`/api/links/${encodeURIComponent(link.code)}/stats`).then(async response => {
+  window.BrieflyOwner.fetch(`/api/links/${encodeURIComponent(link.code)}/stats`).then(async response => {
     const stats = await response.json();
     if (!response.ok) throw new Error(stats.error || 'Analytics could not be loaded.');
     if (activeLink?.code !== link.code) return;
@@ -213,9 +213,8 @@ linksBody.addEventListener('click', event => {
     event.stopPropagation();
     const code = confirmDelete.dataset.confirmDelete;
     confirmDelete.disabled = true;
-    fetch(`/api/links/${encodeURIComponent(code)}`, { method: 'DELETE' }).then(async response => {
+    window.BrieflyOwner.fetch(`/api/links/${encodeURIComponent(code)}`, { method: 'DELETE' }).then(async response => {
       if (!response.ok) { const data = await response.json(); throw new Error(data.error || 'Could not delete this link.'); }
-      window.BrieflyLinks.remove(code);
       if (activeLink?.code === code) closePanel();
       await loadLinks();
     }).catch(error => { dashboardMessage.textContent = error.message; confirmDelete.disabled = false; });
