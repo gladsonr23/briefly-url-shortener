@@ -52,7 +52,7 @@ async function loadLinks() {
   try {
     const response = await fetch('/api/links');
     if (!response.ok) throw new Error('Links could not be loaded. Please refresh and try again.');
-    links = await response.json();
+    links = window.BrieflyLinks.merge(await response.json());
     const totalClicks = links.reduce((sum, link) => sum + Number(link.clicks || 0), 0);
     document.querySelector('#total-links').textContent = links.length.toLocaleString();
     document.querySelector('#total-clicks').textContent = totalClicks.toLocaleString();
@@ -215,6 +215,7 @@ linksBody.addEventListener('click', event => {
     confirmDelete.disabled = true;
     fetch(`/api/links/${encodeURIComponent(code)}`, { method: 'DELETE' }).then(async response => {
       if (!response.ok) { const data = await response.json(); throw new Error(data.error || 'Could not delete this link.'); }
+      window.BrieflyLinks.remove(code);
       if (activeLink?.code === code) closePanel();
       await loadLinks();
     }).catch(error => { dashboardMessage.textContent = error.message; confirmDelete.disabled = false; });

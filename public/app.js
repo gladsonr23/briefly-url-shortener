@@ -9,7 +9,7 @@ const resultLink = document.querySelector('#result-link');
 const copyButton = document.querySelector('#copy-button');
 const qrButton = document.querySelector('#qr-button');
 const qrWrap = document.querySelector('#qr-wrap');
-let recentLinks = [];
+let recentLinks = window.BrieflyLinks.load();
 let copyReset;
 
 function escapeHTML(value) {
@@ -35,13 +35,15 @@ function renderRecent() {
 }
 
 async function loadRecent() {
+  recentLinks = window.BrieflyLinks.load();
+  renderRecent();
   try {
     const response = await fetch('/api/links');
     if (!response.ok) throw new Error('Could not load recent links.');
-    recentLinks = await response.json();
+    recentLinks = window.BrieflyLinks.merge(await response.json());
     renderRecent();
   } catch {
-    document.querySelector('#recent-links').innerHTML = `<div class="recent-empty"><span>Recent links are unavailable right now.</span></div>`;
+    if (!recentLinks.length) document.querySelector('#recent-links').innerHTML = `<div class="recent-empty"><span>Recent links are unavailable right now.</span></div>`;
   }
 }
 
@@ -86,6 +88,7 @@ form.addEventListener('submit', async event => {
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Could not create your link.');
+    const storedInThisBrowser = window.BrieflyLinks.save({ ...data, createdAt: new Date().toISOString() });
     resultLink.href = data.shortUrl;
     resultLink.textContent = data.shortUrl;
     copyButton.dataset.url = data.shortUrl;
@@ -93,6 +96,7 @@ form.addEventListener('submit', async event => {
     qrWrap.hidden = true;
     qrButton.setAttribute('aria-expanded', 'false');
     document.querySelector('#qr-code').innerHTML = '';
+    if (!storedInThisBrowser) message.textContent = 'This browser blocked local storage, so the link will not remain in its list.';
     urlInput.value = '';
     aliasInput.value = '';
     aliasRow.hidden = true;

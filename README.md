@@ -57,5 +57,6 @@ _Screenshot placeholder — run the app and add a screenshot here._
 ## Notes
 
 - The dashboard and API are unauthenticated. Anyone who can reach the service can view or delete links.
+- The home page's recent links and dashboard list are scoped to the current browser profile using `localStorage`; no account is used. Short links and click analytics remain in the shared database so links resolve for everyone. Clearing this site's browser storage removes the local list, but does not delete links from the service.
 - Rate limiting is in-memory and per process; it resets when the server restarts and is not shared between instances.
 - Referrers are stored as received from the browser and may contain sensitive URL information.
