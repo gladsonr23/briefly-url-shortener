@@ -93,6 +93,7 @@ form.addEventListener('submit', async event => {
     resultLink.textContent = data.shortUrl;
     copyButton.dataset.url = data.shortUrl;
     result.hidden = false;
+    result.classList.remove('qr-open');
     qrWrap.hidden = true;
     qrButton.setAttribute('aria-expanded', 'false');
     document.querySelector('#qr-code').innerHTML = '';
@@ -135,10 +136,12 @@ qrButton.addEventListener('click', () => {
   const expanded = qrButton.getAttribute('aria-expanded') === 'true';
   if (expanded) {
     qrWrap.hidden = true;
+    result.classList.remove('qr-open');
     qrButton.setAttribute('aria-expanded', 'false');
     qrButton.setAttribute('aria-label', 'Show QR code');
     return;
   }
+  result.classList.add('qr-open');
   try {
     document.querySelector('#qr-code').innerHTML = window.BrieflyQR.toSVG(resultLink.href);
     qrWrap.hidden = false;
