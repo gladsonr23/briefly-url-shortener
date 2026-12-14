@@ -1,0 +1,19 @@
+{
+  "name": "linklet-url-shortener",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple URL shortener with click analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2"
+  }
+}
