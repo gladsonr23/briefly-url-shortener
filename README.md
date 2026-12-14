@@ -1,42 +1,33 @@
-# Linklet URL Shortener
+# Briefly — URL shortener with click analytics
 
-A small URL shortener with click analytics, built with Node.js, Express, SQLite (`better-sqlite3`) for local development, hosted PostgreSQL for deployment, and plain HTML/CSS/JavaScript.
+Shorten URLs and see how they perform with click, referrer, and device analytics.
+
+**Stack:** Node.js, Express, SQLite (`better-sqlite3`) locally, PostgreSQL in production, and plain HTML/CSS/JavaScript.
+
+[Open the live dashboard](https://briefly-url-shortener-mu.vercel.app/dashboard)
 
 ## Setup
 
-Requires Node.js 22 or newer. Native SQLite bindings may require the platform's supported build tools if a prebuilt binary is unavailable.
+Requires Node.js 22 or newer.
 
 ```sh
 npm install
-```
-
-Copy `.env.example` to `.env` and set the values you need. `BASE_URL` should be the public origin used for generated links; it defaults to the request's current origin.
-
-```sh
 npm start
 ```
 
-Visit `http://localhost:3000` for the shortener or `http://localhost:3000/dashboard` for analytics. Without `DATABASE_URL`, the SQLite database is created as `links.db` in the project folder by default. Override its location with `DATABASE_PATH`. When `DATABASE_URL` is set, the app uses PostgreSQL and creates its tables automatically.
-
-## Deploy to Vercel
-
-The GitHub repository is connected to Vercel. The production deployment uses Neon PostgreSQL; set `DATABASE_URL` in the Vercel project environment variables for Production (and Preview if desired), then redeploy. The local SQLite file is intentionally not used in serverless hosting because its filesystem is temporary.
+Open `http://localhost:3000` for Briefly or `http://localhost:3000/dashboard` for analytics. Copy `.env.example` to `.env` to configure environment values. `PORT` defaults to `3000`; `BASE_URL` defaults to the request origin. Without `DATABASE_URL`, local development uses SQLite and creates `links.db` in the project folder by default. Set `DATABASE_PATH` to change its location. With `DATABASE_URL`, the app uses PostgreSQL.
 
 ## API
 
 ### `POST /api/links`
 
-Create a short link. Accepts JSON with a required `url` and optional `customCode`. Only `http` and `https` URLs are accepted. Codes are 1–32 letters or digits; generated codes are 6 characters. The per-IP limit is 10 requests per 15 minutes.
+Create a short link. JSON body: `{ "url": "https://example.com/a/long/path", "customCode": "hello1" }`; `customCode` is optional. Only `http` and `https` URLs are accepted. Codes are 1–32 letters or digits; generated codes are 6 characters. The per-IP limit is 10 requests per 15 minutes.
 
-```json
-{ "url": "https://example.com/a/long/path", "customCode": "hello1" }
-```
-
-Returns `201` with `{ "code", "url", "shortUrl" }`. Invalid input returns `400`; duplicate aliases return `409`; rate limiting returns `429`.
+Returns `201` with `{ "code", "url", "shortUrl" }`. Invalid input returns `400`, duplicate aliases `409`, and rate limiting `429`.
 
 ### `GET /:code`
 
-Records the click timestamp, referrer, and user-agent, then redirects with `302`. Unknown codes show a clean `404` page.
+Records click time, referrer, and user-agent, then redirects with `302`. Unknown codes show a clean 404 page.
 
 ### `GET /api/links`
 
@@ -44,19 +35,19 @@ Lists links with `code`, `url`, `createdAt`, `clicks`, and `shortUrl`.
 
 ### `GET /api/links/:code/stats`
 
-Returns the last 7 UTC calendar days of clicks (including zero-click days), the top 5 referrers, mobile/desktop counts inferred from user-agent strings, and total clicks. Unknown codes return `404`.
+Returns clicks for the last 7 UTC calendar days (including zero-click days), top 5 referrers, mobile/desktop counts inferred from user-agent strings, and total clicks. Unknown codes return `404`.
 
 ### `DELETE /api/links/:code`
 
 Deletes a link and its click history. Returns `204`; unknown codes return `404`.
 
-## Screenshot
+## Deployment
 
-_Screenshot placeholder — run the app and add a screenshot here._
+The production deployment uses Neon PostgreSQL. Set `DATABASE_URL` in the Vercel project environment variables for Production (and Preview if needed), then redeploy. SQLite is for local development; serverless filesystem storage is temporary.
 
 ## Notes
 
 - The dashboard and API are unauthenticated. Anyone who can reach the service can view or delete links.
-- The home page's recent links and dashboard list are scoped to the current browser profile using `localStorage`; no account is used. Short links and click analytics remain in the shared database so links resolve for everyone. Clearing this site's browser storage removes the local list, but does not delete links from the service.
-- Rate limiting is in-memory and per process; it resets when the server restarts and is not shared between instances.
+- Recent links and the dashboard list are scoped to the current browser profile using `localStorage`; no account is used. Short links and click analytics remain in the shared database. Clearing browser storage removes the local list but does not delete links from the service.
+- Rate limiting is in-memory per process and resets when the server restarts; it is not shared between instances.
 - Referrers are stored as received from the browser and may contain sensitive URL information.
