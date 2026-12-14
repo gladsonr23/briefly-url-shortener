@@ -1,6 +1,6 @@
 # Linklet URL Shortener
 
-A small URL shortener with click analytics, built with Node.js, Express, SQLite (`better-sqlite3`), and plain HTML/CSS/JavaScript.
+A small URL shortener with click analytics, built with Node.js, Express, SQLite (`better-sqlite3`) for local development, hosted PostgreSQL for deployment, and plain HTML/CSS/JavaScript.
 
 ## Setup
 
@@ -16,7 +16,11 @@ Copy `.env.example` to `.env` and set the values you need. `BASE_URL` should be 
 npm start
 ```
 
-Visit `http://localhost:3000` for the shortener or `http://localhost:3000/dashboard` for analytics. The SQLite database is created as `links.db` in the project folder by default. Override its location with `DATABASE_PATH`.
+Visit `http://localhost:3000` for the shortener or `http://localhost:3000/dashboard` for analytics. Without `DATABASE_URL`, the SQLite database is created as `links.db` in the project folder by default. Override its location with `DATABASE_PATH`. When `DATABASE_URL` is set, the app uses PostgreSQL and creates its tables automatically.
+
+## Deploy to Vercel
+
+The GitHub repository is connected to Vercel. The production deployment uses Neon PostgreSQL; set `DATABASE_URL` in the Vercel project environment variables for Production (and Preview if desired), then redeploy. The local SQLite file is intentionally not used in serverless hosting because its filesystem is temporary.
 
 ## API
 
